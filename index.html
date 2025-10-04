@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chainsaw Man - Official Site</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #1a202c, #2d3748);
+            color: #e2e8f0;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            z-index: 100;
+        }
+        .navbar {
+            background: rgb(45, 42, 42);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10rem;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            height:2px;
+            width: 2px;
+        }
+
+        .navbar a:hover {
+            color: #ff4500;
+        }
+
+        .page {
+            display: none;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x1080/ff4500/1a1a1a?text=Chainsaw+Man') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .hero button {
+            background: #ff4500;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .hero button:hover {
+            background: #d63b00;
+        }
+
+        .features {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .feature h2 {
+            color: #ff4500;
+            font-size: 1.5rem;
+        }
+
+
+        h1 {
+            text-align: center;
+            color: #ff4500;
+            margin-bottom: 1rem;
+        }
+
+        img {
+            max-width: 100%;
+            margin: 1rem auto;
+            display: block;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        .character {
+            background: #333;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        input, textarea {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            background: #444;
+            color: #fff;
+        }
+
+        button[type="submit"] {
+            background: #ff4500;
+            border: none;
+            padding: 0.8rem;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .hover-img {
+            box-shadow: 0 0 15px #d63b00;
+            transition: transform 0.3s ease, box-shodow 0.3s ;
+            cursor: pointer;
+          }
+          
+          .hover-img:hover {
+            opacity: 0.7;         
+            transform: scale(1.05); 
+          }
+          .button {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            cursor: pointer;
+        }
+        .button:hover {
+            opacity: 0.7;         
+            transform: scale(1.05); 
+          }
+          .abc {
+            height:250px;
+            width:200px;
+            box-shadow: 15px 0 15px #d63b00;
+            transition: transform 0.3s ease, box-shodow 0.3s ;
+            cursor: pointer;
+        }
+
+        .abc:hover {
+            opacity: 0.7;         
+            transform: scale(1.05); 
+        }
+        .close-btn {
+            cursor: pointer;
+            color: #e53e3e;
+            font-size: 1.5rem;
+            float: right;
+        }
+        .section-title {
+            border-bottom: 2px solid #e53e3e;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            box-shadow: 15px 0 15px #d63b00;
+            transition: transform 0.3s ease, box-shodow 0.3s ;
+            cursor: pointer;
+        }
+        .navbar{
+            box-shadow: 15px 0 15px #d63b00;
+            transition: transform 0.3s ease, box-shodow 0.3s ;
+            cursor: pointer;
+        }
+        .booking-btn {
+            background: #e53e3e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        .booking-btn:hover {
+            background: #c53030;
+        }
+        </style>
+
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index">Home</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="characters">Characters</a></li>
+            <li><a href="contact">Review</a></li>
+        </ul>
+    </nav>
+
+    <div id="index" class="page active">
+        <header class="hero">
+            <h1>Chainsaw Man</h1>
+         <div class="hover-img">   <img src="chain.jpg"></div>
+            <p>The Ultimate Devil Hunter</p>
+            <div class="button"><button onclick="window.location.href='https://www.youtube.com/watch?v=tAzAhDNdehs'">Watch Trailer</button></div>
+        </header>
+        <section class="features">
+            <div class="feature">
+                <h2>Intense Action</h2>
+                <p>Epic battles against devils.</p>
+            </div>
+            <div class="feature">
+                <h2>Dark Comedy</h2>
+                <p>A unique blend of humor and horror.</p>
+            </div>
+            <div class="feature">
+                <h2>Deep Story</h2>
+                <p>Denji’s quest for a better life.</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="about" class="page">
+        <h1>About Chainsaw Man</h1>
+        <div class="abc"><img src="chain1.jpg" alt="Chainsaw Man Poster"></div>
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">Release Dates</h2>
+            <p>Japan: September 19, 2025</p>
+            <p>North America: October 24, 2025</p>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">IMDb Rating</h2>
+            <p class="text-lg">8.6/10 based on 102,600 ratings.</p>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">Plot Summary</h2>
+            <p class="text-gray-300">Following the Katana Man fight, Power is sent away to have her excess blood and strength drained. Makima assigns Beam as Denji's new temporary partner and invites Denji to a movie date, where she assures him he has a heart after they both cry during the film. During a patrol, Denji meets Reze, a café employee, and befriends her after taking shelter from a storm. Reze teaches him to swim at a school, but they are ambushed by a mysterious man aiming to torture her and break Denji's heart. Reze kills the man and reunites with her partner, the Typhoon Devil. She later invites Denji to a festival, asks him to run away with her, but after he refuses, she reveals her true intentions, biting his tongue and injuring him, disclosing she is the Bomb Devil. Beam saves Denji, and they flee to Public Safety Division 2 Headquarters, where Aki, Angel, and others battle Reze. Denji fights her but is defeated until Angel and Beam encourage him to use his chainsaws effectively. With Beam's help, Denji kills the Typhoon Devil, ties up Reze, and they sink into the sea, where he later rescues and revives her. Reze admits her mission failed and had no feelings for Denji, but he offers to run away with her. Kishibe reveals Reze was a Soviet agent experimented on as a child. Reze heads to meet Denji at the café but is killed by Makima and Angel. In a post-credit scene, Denji waits for Reze with flowers, but Power arrives, mistaking the bouquet for her, leading to a humorous exchange.</p>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">Cast (Voice Actors)</h2>
+            <ul class="list-disc pl-6 text-gray-300">
+                <li>Denji: Kikunosuke Toya (Japanese), Ryan Colt Levy (English)</li>
+                <li>Reze: Reina Ueda (Japanese), Alexis Tipton (English)</li>
+                <li>Power: Fairouz Ai (Japanese), Sarah Wiedenheft (English)</li>
+                <li>Makima: Tomori Kusunoki (Japanese), Suzie Yeung (English)</li>
+                <li>Aki Hayakawa: Shogo Sakata (Japanese), Reagan Murdock (English)</li>
+                <li>Pochita: Shiori Izawa (Japanese), Lindsay Seidel (English)</li>
+                <li>Kobeni Higashiyama: Karin Takahashi (Japanese), Bryn Apprill (English)</li>
+                <li>Angel Devil: Maaya Uchida (Japanese), Casey Mongillo (English)</li>
+                <li>Beam: Natsuki Hanae (Japanese), Derick Snow (English)</li>
+                <li>Violence Fiend: Yūya Uchida (Japanese), Josh Bangle (English)</li>
+            </ul>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">Staff</h2>
+            <ul class="list-disc pl-6 text-gray-300">
+                <li>Director: Tatsuya Yoshihara</li>
+                <li>Studio: MAPPA</li>
+                <li>Screenplay: Hiroshi Seko</li>
+                <li>Cinematography: Teppei Ito</li>
+                <li>Edited by: Masato Yoshitake</li>
+                <li>Music by: Kensuke Ushio</li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="characters" class="page">
+        <h1>Main Characters</h1>
+        <div class="character-grid">
+            <div class="character">
+                <img src="denji.jpg" alt="Denji">
+                <h2>Denji</h2>
+                <p>Chainsaw Devil hybrid fighting for freedom.</p>
+            </div>
+            <div class="character">
+                <img src="makima.jpg" alt="Makima">
+                <h2>Makima</h2>
+                <p>Mysterious leader of devil hunters.</p>
+            </div>
+            <div class="character">
+                <img src="aki.jpg" alt="Aki">
+                <h2>Aki Hayakawa</h2>
+                <p>Driven by vengeance against devils.</p>
+            </div>
+            <div class="character">
+                <img src="power.jpg" alt="Power">
+                <h2>Power</h2>
+                <p>Wild blood-fiend with a big ego.</p>
+            </div>
+        </div>
+    </div>
+
+  
+    <div id="contact" class="page">
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">Ticket Booking and Price</h2>
+            <p class="text-gray-300 mb-4">Book your tickets through the following platforms:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="https://www.fandango.com/chainsaw-man-the-movie-reze-arc-2025-241288/movie-overview" target="_blank" class="booking-btn text-center">Fandango</a>
+                <a href="https://www.amctheatres.com/movies/chainsaw-man-the-movie-reze-arc-79902" target="_blank" class="booking-btn text-center">AMC Theatres</a>
+                <a href="https://www.imax.com/movie/chainsaw-man-the-movie-reze-arc" target="_blank" class="booking-btn text-center">IMAX</a>
+            </div>
+            <p class="text-gray-300 mt-4">Ticket prices vary by theater, location, and format (standard, IMAX, etc.), typically ranging from $12 to $25 USD. Check the booking sites for exact prices and availability.</p>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="section-title text-2xl font-semibold">Other Details</h2>
+            <p class="text-gray-300">Genres: Animation, Action, Adventure</p>
+            <p class="text-gray-300">Box Office: ¥3.872 billion (approximately $26.0 million USD)</p>
+            <p class="text-gray-300">Production Company: MAPPA</p>
+            <p class="text-gray-300">Distributed by: Toho (Japan), Crunchyroll and Sony Pictures (International)</p>
+        </section>
+    </main>
+
+ 
+        
+        <p>Join our community on social media!</p>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('href');
+                    showPage(pageId);
+                });
+            });
+
+            document.querySelector('form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Message sent!');
+            });
+        });
+    </script>
+</body>
+</html>
